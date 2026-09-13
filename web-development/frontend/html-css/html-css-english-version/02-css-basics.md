@@ -10,19 +10,35 @@ There are three ways to apply CSS to an HTML document:
 
 ### 2.1.1 Inline Styles
 
-Styles are written directly inside the HTML tag using the `style` attribute. See the combined demo in 2.1.2 (the red paragraph is set inline).
+Styles are written directly inside the HTML tag using the `style` attribute. Separate multiple declarations with semicolons (e.g. `style="color: red; font-size: 26px;"`) — keeping the trailing semicolon is good practice. See the combined demo in 2.1.2 (the red paragraph is set inline).
 
-| Pros | Cons |
-|------|------|
-| Quick for testing | Hard to maintain |
-| Overrides other styles | Cannot reuse styles |
-| | Mixes content and presentation |
+**Pros:**
+
+- Quick for testing
+- Overrides other styles (high priority)
+
+**Cons:**
+
+- Hard to maintain
+- Cannot reuse styles
+- Mixes content and presentation
 
 > **Best Practice:** Avoid inline styles in production code. Use them only for quick testing or dynamic JavaScript styling.
 
 ### 2.1.2 Internal (Embedded) Styles
 
-Styles are placed inside a `<style>` tag in the HTML `<head>`. The combined demo below compares inline and internal styles side by side:
+Styles are placed inside a `<style>` tag in the HTML `<head>`.
+
+First, the anatomy of a CSS rule (CSS comments use `/* */`):
+
+```css
+p {                  /* Selector: decides what to style */
+    color: red;      /* Declaration = property: value; */
+    font-size: 24px; /* Declarations are separated by semicolons */
+}
+```
+
+The combined demo below compares inline and internal styles side by side:
 
 ```html
 <style>
@@ -38,10 +54,15 @@ Styles are placed inside a `<style>` tag in the HTML `<head>`. The combined demo
 ```
 ![[ch2-css-methods.png]]
 
-| Pros | Cons |
-|------|------|
-| Styles are centralized in one file | Cannot share across multiple HTML files |
-| Good for single-page demos | File becomes larger |
+**Pros:**
+
+- Styles are centralized in one file
+- Good for single-page demos
+
+**Cons:**
+
+- Cannot share across multiple HTML files
+- File becomes larger
 
 ### 2.1.3 External Styles
 
@@ -68,11 +89,15 @@ p {
 }
 ```
 
-| Pros | Cons |
-|------|------|
-| Reusable across multiple pages | Requires an extra HTTP request |
-| HTML and CSS are separated | |
-| Browser can cache the CSS file | |
+**Pros:**
+
+- Reusable across multiple pages
+- HTML and CSS are separated
+- Browser can cache the CSS file
+
+**Cons:**
+
+- Requires an extra HTTP request
 
 > **Best Practice:** Use external stylesheets for all production websites.
 
@@ -128,6 +153,11 @@ Selectors determine which HTML elements a CSS rule applies to.
 | **ID** | `#header` | The element with `id="header"` |
 | **Universal** | `*` | All elements |
 
+**Usage notes:**
+
+- The **element selector** has the widest reach; its typical use is style initialization — e.g. `a { text-decoration: none; }` removes the default underline from every link.
+- **ID selectors** mainly serve to locate a unique element for JavaScript; prefer class selectors for styling (see the id-uniqueness note in Chapter 1).
+
 The demo below lets each selector hit a different element so the effects are visible at a glance:
 
 ```html
@@ -151,6 +181,7 @@ The demo below lets each selector hit a different element so the effects are vis
 - The name **must not start with a digit**.
 - Names are case-sensitive (`.Box` and `.box` are different).
 - Choose names that describe the element's purpose, not its appearance.
+- Prefer hyphens (`main-nav`) over camelCase (`mainNav`) — hyphens are the convention in HTML/CSS.
 
 ```html
 <!-- Good -->
@@ -388,6 +419,8 @@ When several rules hit the same element, the one with the highest specificity wi
 | ID selector (`#id`) | High | Beats classes and elements |
 | Class / pseudo-class / attribute | Medium | Beats element selectors |
 | Element selector (`p`, `div`) | Low | Beaten by everything above |
+| Universal selector (`*`) | Very low (0,0,0) | Only beats inherited styles |
+| Inherited styles | Lowest | Overridden by any style set directly on the element |
 
 ## 2.5 Best Practices
 
