@@ -50,6 +50,7 @@ Notes are pure Markdown, focused on concept explanations, and updated as I learn
 | Topic / 主题 | English | 中文 |
 |--------------|---------|------|
 | **Computer Architecture & Parallel Computing** | [Computer Architecture Notes](computer-architecture/computer-architecture-english-version/README.md) | [计算机架构与并行计算笔记](computer-architecture/计算机架构与并行计算-中文版/README.md) |
+| **Assembly Language (RISC-V)** | [Assembly Language Notes](assembly-language/assembly-language-english-version/README.md) | [汇编语言笔记](assembly-language/汇编语言-中文版/README.md) |
 
 ### 🌐 Web Development | Web 开发
 
