@@ -56,6 +56,8 @@ Beyond the skeleton, a few common optional additions must be written manually (`
 
 ### 1.1.2 Tag Categories and Attributes
 
+HTML tag names are keywords predefined by the specification (`div`, `p`, `span`, …) — you cannot invent your own. A browser treats an unknown tag as a generic inline element: no error, no functionality.
+
 HTML tags are classified in multiple ways:
 
 **The relationship between tags, elements, and attributes:**
@@ -175,6 +177,7 @@ Recommended extensions:
 - **Live Server** — Launch a local development server with auto-reload
 - **Auto Rename Tag** — Automatically rename paired tags
 - **vscode-icons** — File icon themes
+- **会了吧 (Translate)** — translate selected English text on the spot; handy for code comments, error messages, and docs
 
 Useful shortcuts:
 
@@ -182,7 +185,7 @@ Useful shortcuts:
 |----------|--------|
 | `!` + `Tab` | Generate the HTML skeleton |
 | `Ctrl + /` | Toggle line comments |
-| `Shift + Alt + ↓` | Duplicate the current line downward |
+| `Shift + Alt + ↓` | Duplicate the current line downward (with nothing selected, `Ctrl + C` then `Ctrl + V` does the same) |
 | `Ctrl + D` | Select the next occurrence of the current word |
 
 **Emmet abbreviations (type the abbreviation and press `Tab`, or press Enter in the suggestion popup):**
@@ -296,6 +299,8 @@ A generic inline container used to style a portion of text within a larger block
 
 ![[ch1-text-tags.png]]
 
+**Default styles**: `<h1>`~`<h6>` are all block-level, each taking its own line; they are bold by default, with font size decreasing from `h1` to `h6`.
+
 **Best practices:**
 
 - **One `<h1>` per page**: it is the page's main topic; all other headings start from `<h2>`.
@@ -385,7 +390,7 @@ are ignored too.</p>
 
 #### 1.2.2.6 `<hr>` — Horizontal Rule
 
-- **A void element**, rendered as a gray horizontal line by default (style it with CSS).
+- **A void element**, rendered as a gray horizontal line by default; it spans the full width of its parent (the `body` by default). Style it with CSS.
 - **It has semantics**: in HTML5 it marks a **thematic break** (a paragraph-level change of topic), not mere decoration — for purely decorative lines, a CSS border is the better tool.
 
 ```html
@@ -424,6 +429,8 @@ are ignored too.</p>
 | `target` | Where to open the link; `_self` (default, same tab) or `_blank` (new tab) |
 
 ##### 1.2.3.1.2 Page-to-Page Navigation
+
+Links fall into two groups by destination: **internal links** point to pages on the same site (e.g. `about.html`), and **external links** point to other sites (e.g. `https://www.example.com`).
 
 ```html
 <!-- Link to an external website -->
