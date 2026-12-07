@@ -1,0 +1,4 @@
+# Markdown notes: store LF in the repository and check out LF in the working tree.
+# Without this, core.autocrlf=true makes Git check out CRLF, then an editor that
+# saves LF leaves a stale size in the index and git status reports bogus "M" entries.
+*.md text eol=lf
